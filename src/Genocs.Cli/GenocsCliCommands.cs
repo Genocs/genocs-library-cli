@@ -21,7 +21,12 @@ internal sealed class NewProjectSettings : CommandSettings
     public required string ProjectName { get; init; }
 }
 
-[Description("Show usage")]
+[Description(
+    "Show usage and scaffold a new project or solution after installing templates:\n" +
+    "  genocs install\n" +
+    "  genocs webapi new GnxDemo\n" +
+    "  genocs cleanapi new GnxDemo\n" +
+    "  genocs blazor new GnxDemo")]
 internal sealed class WelcomeCommand : Command<EmptyCommandSettings>
 {
     public override int Execute(CommandContext context, EmptyCommandSettings settings, CancellationToken cancellationToken)

@@ -10,8 +10,8 @@
         <Description>Genocs CLI tool for creating and using Genocs Templates.</Description>
         <PackAsTool>true</PackAsTool>
         <ToolCommandName>genocs</ToolCommandName>
-        <PackageVersion>1.5.0</PackageVersion>
-        <PackageOutputPath>./nupkg</PackageOutputPath>
+        <PackageVersion>1.6.0</PackageVersion>
+        <PackageOutputPath>./out</PackageOutputPath>
         <Authors>Nocco Giovanni Emanuele</Authors>
         <Copyright>Copyright (c) 2026 Genocs Services</Copyright>
         <PackageTags>dotnet-new;templates</PackageTags>

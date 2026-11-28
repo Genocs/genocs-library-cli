@@ -8,6 +8,13 @@ namespace Genocs.Cli;
 internal static class TemplateRunner
 {
     // Allows letters, digits, underscores, hyphens, and dots; must start with a letter or underscore.
+
+    private const string CleanArchitectureTemplate = "gnx-cleanarchitecture";
+    private const string MicroserviceTemplate = "gnx-microservice";
+    private const string BlazorWasmTemplate = "gnx-blazorwasm";
+    private const string GenocsLibraryTemplate = "gnx-librawebapi";
+    private const string BlazorCleanTemplate = "gnx-blazorclean";
+
     private static readonly Regex ValidProjectNameRegex =
         new(@"^[a-zA-Z_][a-zA-Z0-9_\-\.]*$", RegexOptions.Compiled, TimeSpan.FromMilliseconds(500));
 
@@ -55,7 +62,7 @@ internal static class TemplateRunner
     {
         ValidateProjectName(projectName);
         AnsiConsole.WriteLine($"Bootstrapping genocs Clean Architecture project at '{projectName}' ...");
-        await RunDotNetAsync(["new", "gnx-cleanarchitecture", "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
+        await RunDotNetAsync(["new", CleanArchitectureTemplate, "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
         AnsiConsole.MarkupLine($"[green]Genocs Clean Architecture solution '{Markup.Escape(projectName)}' successfully created.[/]");
         AnsiConsole.MarkupLine("Refer to [link]https://genocs-blog.netlify.app/[/]");
     }
@@ -64,7 +71,7 @@ internal static class TemplateRunner
     {
         ValidateProjectName(projectName);
         AnsiConsole.WriteLine($"Bootstrapping genocs Microservice project at '{projectName}' ...");
-        await RunDotNetAsync(["new", "gnx-webapi", "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
+        await RunDotNetAsync(["new", MicroserviceTemplate, "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
         AnsiConsole.MarkupLine($"[green]Genocs Microservice solution '{Markup.Escape(projectName)}' successfully created.[/]");
         AnsiConsole.MarkupLine("Refer to [link]https://genocs-blog.netlify.app/[/]");
     }
@@ -73,7 +80,7 @@ internal static class TemplateRunner
     {
         ValidateProjectName(projectName);
         AnsiConsole.WriteLine($"Bootstrapping genocs Blazor WebAssembly solution at '{projectName}' ...");
-        await RunDotNetAsync(["new", "gnx-blazor", "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
+        await RunDotNetAsync(["new", BlazorWasmTemplate, "-n", projectName, "-o", projectName, "-v=q"], cancellationToken);
         AnsiConsole.MarkupLine($"[green]Genocs blazor solution '{Markup.Escape(projectName)}' successfully created.[/]");
         AnsiConsole.MarkupLine("Refer to [link]https://genocs-blog.netlify.app/[/]");
     }
@@ -123,8 +130,22 @@ internal static class TemplateRunner
 
         if (proc.ExitCode != 0)
         {
-            throw new InvalidOperationException($"dotnet exited with code {proc.ExitCode}.");
+            throw new InvalidOperationException(FormatDotNetFailure(arguments, proc.ExitCode));
         }
+    }
+
+    internal static string FormatDotNetFailure(IReadOnlyList<string> arguments, int exitCode)
+    {
+        if (exitCode == 103 &&
+            arguments.Count > 1 &&
+            arguments[0] == "new" &&
+            arguments[1] != "install")
+        {
+            return $"No installed .NET template matches '{arguments[1]}' (dotnet exit code {exitCode}). " +
+                "Run 'genocs install' and retry.";
+        }
+
+        return $"dotnet exited with code {exitCode}.";
     }
 
     private static string ResolveDotNetPath()

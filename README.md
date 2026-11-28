@@ -58,15 +58,19 @@ dotnet build
 # Run the tests
 dotnet test
 
-# Pack the tool for NuGet
-dotnet pack -p:PackageVersion=1.5.4 --output nupkg
-dotnet pack --output nupkg
+# Pack the tool
+#   Option 1: specify the version in the command line
+dotnet pack -p:PackageVersion=1.6.0 --output ./out
+
+#   Option 2: use the version embedded in the project file
+dotnet pack --output ./out
+
+# Install the tool from the local folder to the global cache
+dotnet tool install --global --add-source ./out genocs.cli
 
 # Run the tool to install templates
 dotnet run -f net10.0 --project ./src/Genocs.Cli/Genocs.Cli.csproj -- install
 
-# Install the tool from the local folder to the global cache
-dotnet tool install --global --add-source ./nupkg genocs.cli
 ```
 
 ## CLI commands

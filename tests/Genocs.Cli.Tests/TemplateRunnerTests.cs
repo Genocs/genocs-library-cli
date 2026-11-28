@@ -4,6 +4,24 @@ namespace Genocs.Cli.Tests;
 
 public sealed class TemplateRunnerTests
 {
+    [Fact]
+    public void FormatDotNetFailureExplainsHowToResolveMissingTemplate()
+    {
+        string message = TemplateRunner.FormatDotNetFailure(["new", "gnx-webapi"], 103);
+
+        Assert.Equal(
+            "No installed .NET template matches 'gnx-webapi' (dotnet exit code 103). Run 'genocs install' and retry.",
+            message);
+    }
+
+    [Fact]
+    public void FormatDotNetFailurePreservesGenericExitCodeMessage()
+    {
+        string message = TemplateRunner.FormatDotNetFailure(["new", "gnx-webapi"], 1);
+
+        Assert.Equal("dotnet exited with code 1.", message);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData(" ")]

@@ -1,6 +1,6 @@
 ﻿# Genocs CLI
 
-![Genocs Library Banner](https://raw.githubusercontent.com/Genocs/genocs-library-cli/main/assets/genocs-library-banner_v2.png)
+![Banner](https://raw.githubusercontent.com/Genocs/genocs-library-cli/main/assets/nuget-banner.png)
 
 [![License](https://img.shields.io/github/license/Genocs/genocs-library-cli?color=2da44e&style=flat-square)](https://github.com/Genocs/genocs-library-cli/blob/main/LICENSE)
 [![Build](https://github.com/Genocs/genocs-library-cli/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/Genocs/genocs-library-cli/actions/workflows/build-and-test.yml)
@@ -53,7 +53,7 @@ dotnet tool uninstall -g genocs.cli
 
 ## Documentation
 
-- [Genocs CLI docs](https://learn.fiscanner.net/cli/)
+- [Genocs CLI docs](https://genocs-blog.netlify.app/cli)
 - [Microsoft - .NET tools](https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools)
 - [Changelog](https://github.com/Genocs/genocs-library-cli/blob/main/CHANGELOG.md)
 
